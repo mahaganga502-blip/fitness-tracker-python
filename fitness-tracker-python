@@ -1,0 +1,70 @@
+activities = []
+while True:
+    print("\n--- FITNESS TRACKER APP ---")
+    print("1. Add Activity")
+    print("2. View Activities")
+    print("3. Total Steps")
+    print("4. Total Exercise Time")
+    print("5. Exit")
+    choice = input("Enter your choice: ")
+    if choice == "1":
+        name = input("Enter activity name: ")
+        steps = int(input("Enter steps: "))
+        duration = int(input("Enter exercise time in minutes: "))
+        activities.append({
+            "name": name,
+            "steps": steps,
+            "duration": duration
+        })
+        print("Activity added successfully!")
+    elif choice == "2":
+        if not activities:
+            print("No activities found.")
+        else:
+            print("\nYour Activities:")
+            for activity in activities:
+                print("Activity:", activity["name"])
+                print("Steps:", activity["steps"])
+                print("Duration:", activity["duration"], "minutes")
+    elif choice == "3":
+        total_steps = sum(a["steps"] for a in activities)
+        print("Total Steps:", total_steps)
+    elif choice == "4":
+        total_time = sum(a["duration"] for a in activities)
+        print("Total Exercise Time:", total_time, "minutes")
+    elif choice == "5":
+        print("Thank you for using Fitness Tracker!")
+        break
+    else:
+        print("Invalid choice! Try again.")
+
+
+OUTPUT:
+--- FITNESS TRACKER APP ---
+1. Add Activity
+2. View Activities
+3. Total Steps
+4. Total Exercise Time
+5. Exit
+
+Enter your choice: 1
+Enter activity name: Walking
+Enter steps: 2000
+Enter exercise time in minutes: 20
+Activity added successfully!
+
+Enter your choice: 2
+
+Your Activities:
+Activity: Walking
+Steps: 2000
+Duration: 20 minutes
+
+Enter your choice: 3
+Total Steps: 2000
+
+Enter your choice: 4
+Total Exercise Time: 20 minutes
+
+Enter your choice: 5
+Thank you for using Fitness Tracker!
